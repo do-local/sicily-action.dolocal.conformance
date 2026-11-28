@@ -1,0 +1,7 @@
+node_modules/
+conformance-report/
+*.dolocal-conformance.json
+# Le fixture delle prove vanno in Git (C1 della revisione): senza, npm test e' rosso da un checkout pulito.
+!test/fixtures/*.dolocal-conformance.json
+*.log
+.env

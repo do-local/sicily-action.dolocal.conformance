@@ -1,0 +1,35 @@
+{
+  "name": "@dolocal/partner-api-conformance",
+  "version": "0.1.0",
+  "description": "Conformance suite for apps built on the Dolocal Partner API. Runs against the Dolocal sandbox with your app's sandbox credentials and produces a report signed by the sandbox.",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "dolocal-conformance": "bin/dolocal-conformance.js"
+  },
+  "exports": {
+    ".": "./src/index.js",
+    "./verify": "./src/report.js"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "openapi/",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.11"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "prepublishOnly": "node ci/prima-di-pubblicare.js"
+  },
+  "keywords": [
+    "dolocal",
+    "partner-api",
+    "conformance",
+    "sandbox"
+  ],
+  "license": "MIT"
+}

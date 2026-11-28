@@ -1,0 +1,41 @@
+# Dolocal's nightly run of the conformance suite against the sandbox (piano §4.6:
+# "the same suite runs every night in our CI against the sandbox").
+# Off until the sandbox is up: set the repository variable SANDBOX_NIGHTLY=true
+# and the secrets SANDBOX_CLIENT_ID / SANDBOX_CLIENT_SECRET of Dolocal's own
+# reference app in the sandbox realm.
+name: nightly conformance
+
+on:
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nightly-conformance
+  cancel-in-progress: false
+
+jobs:
+  sandbox:
+    if: ${{ vars.SANDBOX_NIGHTLY == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test
+      - name: suite against the sandbox, with the reference integration
+        env:
+          DOLOCAL_SANDBOX_CLIENT_ID: ${{ secrets.SANDBOX_CLIENT_ID }}
+          DOLOCAL_SANDBOX_CLIENT_SECRET: ${{ secrets.SANDBOX_CLIENT_SECRET }}
+        run: ci/notturna.sh conformance-nightly
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: conformance-nightly
+          path: conformance-nightly/
+          retention-days: 30
